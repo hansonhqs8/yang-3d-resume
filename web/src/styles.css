@@ -1,6 +1,6 @@
 :root {
   --ink: #f4f1ea;
-  --muted: rgba(244, 241, 234, 0.6);
+  --muted: rgba(255, 255, 255, 0.8);
   --panel: rgba(12, 16, 24, 0.72);
   --line: rgba(244, 241, 234, 0.14);
   font-family: 'Helvetica Neue', 'Chiron GoRound TC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
@@ -229,13 +229,14 @@ canvas {
   letter-spacing: 0.26em;
   text-transform: uppercase;
   line-height: 1.6;
-  color: rgba(244, 241, 234, 0.46);
+  color: rgba(255, 255, 255, 0.84);
+  text-shadow: 0 1px 10px rgba(5, 8, 12, 0.62);
 }
 .hero-meta .hm-name {
   display: block;
   text-transform: none;
   letter-spacing: 0.12em;
-  color: rgba(244, 241, 234, 0.7);
+  color: rgba(255, 255, 255, 0.98);
 }
 .hm-tl {
   top: calc(var(--m) + 16px);
@@ -296,6 +297,36 @@ canvas {
   color: var(--ink);
 }
 
+.hero-label,
+.hero-statement,
+.hero-translation {
+  font-family: 'Helvetica Neue', 'Chiron GoRound TC', 'PingFang SC', system-ui, sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.hero-label {
+  margin-bottom: 1.25em;
+  font-size: clamp(9px, 0.9vw, 12px);
+  color: rgba(255, 255, 255, 0.86);
+  text-shadow: 0 1px 10px rgba(5, 8, 12, 0.62);
+}
+
+.hero-statement {
+  margin: 1.1em auto 0;
+  max-width: min(660px, 88vw);
+  font-size: clamp(15px, 1.55vw, 22px);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+.hero-translation {
+  margin-top: 1.2em;
+  font-size: clamp(9px, 0.8vw, 11px);
+  color: var(--muted);
+}
+
 /* 正文内 ZOOOP 链接：容器是 pointer-events:none，链接需单独开启可点 */
 .about-link {
   pointer-events: auto;
@@ -317,6 +348,124 @@ canvas {
   font-size: clamp(8.8px, 0.92vw, 12.8px);
   line-height: 1.7;
   letter-spacing: 0.02em;
+}
+
+/* ---------- ABOUT ---------- */
+.about-section,
+.connect {
+  width: min(1080px, calc(100% - 48px));
+  margin: 0 auto;
+  border-top: 1px solid var(--line);
+}
+
+.about-section {
+  padding: clamp(96px, 16vh, 180px) 0;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 0.82fr);
+  gap: clamp(40px, 8vw, 120px);
+  align-items: start;
+}
+
+.section-kicker {
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  color: #ffd9b3;
+}
+
+.about-grid h2,
+.connect h2 {
+  margin-top: 0.65em;
+  font-family: 'Cormorant Upright', 'Chiron GoRound TC', 'PingFang SC', serif;
+  font-size: clamp(30px, 4.5vw, 58px);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: 0.01em;
+}
+
+.about-method {
+  font-size: clamp(14px, 1.35vw, 16px);
+  line-height: 1.9;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 10px rgba(5, 8, 12, 0.55);
+}
+
+.about-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(18px, 3vw, 44px);
+  margin-top: clamp(64px, 11vh, 120px);
+  list-style: none;
+}
+
+.about-pillars li {
+  padding-top: 15px;
+  border-top: 1px solid rgba(244, 241, 234, 0.26);
+}
+
+.about-pillars span {
+  font-size: clamp(11px, 1vw, 13px);
+  letter-spacing: 0.14em;
+  color: #ffd9b3;
+}
+
+.about-pillars p {
+  margin-top: 1.15em;
+  font-size: 14px;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: 0 1px 10px rgba(5, 8, 12, 0.55);
+}
+
+/* ---------- Contact ---------- */
+.connect {
+  padding: clamp(96px, 16vh, 180px) 0 clamp(110px, 18vh, 210px);
+  text-align: center;
+}
+
+.connect h2 {
+  max-width: 720px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.connect-copy {
+  margin-top: 1.5em;
+  font-size: clamp(14px, 1.35vw, 16px);
+  color: var(--muted);
+}
+
+.connect-link,
+.connect-email {
+  display: block;
+  width: fit-content;
+  margin-right: auto;
+  margin-left: auto;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.connect-link {
+  margin-top: 3em;
+  padding-bottom: 0.55em;
+  border-bottom: 1px solid rgba(255, 217, 179, 0.68);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.connect-link:hover {
+  color: #ffd9b3;
+  border-bottom-color: #ffd9b3;
+}
+
+.connect-email {
+  margin-top: 1.5em;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
 }
 
 /* ---------- 右上角中英切换 ---------- */
@@ -410,7 +559,7 @@ canvas {
   font-family: 'Helvetica Neue', system-ui, sans-serif;
   font-size: 13px;
   letter-spacing: 0.18em;
-  color: rgba(244, 241, 234, 0.72);
+  color: rgba(255, 255, 255, 0.86);
   margin-bottom: 0.6em;
 }
 
@@ -449,7 +598,19 @@ canvas {
 .tl-role {
   margin-top: 0.35em;
   font-size: 15px;
-  color: rgba(244, 241, 234, 0.8);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* 简历关键词：低对比文本，不做能力等级或进度条。 */
+.tl-keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45em 0.9em;
+  margin-top: 1em;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.8);
 }
 
 .tl-points {
@@ -487,6 +648,63 @@ canvas {
   font-size: clamp(15px, 1.9vw, 19px);
   font-weight: 600;
   color: var(--ink);
+}
+
+/* 物业交付的三段方法：只强调方法与信息流转，不引入额外成果。 */
+.tl-method-block {
+  padding: 0.9em 0 0.1em;
+  border-top: 1px solid rgba(244, 241, 234, 0.12);
+}
+
+.tl-method-block .tl-group-head {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: #ffd9b3;
+}
+
+.tl-method-block .tl-points {
+  margin-top: 0.55em;
+}
+
+/* 四项能力使用同一层级；工具保持为单行纯文本。 */
+.tl-capability {
+  margin-top: 1.05em;
+}
+
+.tl-capability .tl-group-head {
+  font-size: 14px;
+}
+
+.tl-capability .tl-points {
+  margin-top: 0.42em;
+}
+
+.tl-tools {
+  margin-top: 1.6em;
+  font-size: 12px;
+  line-height: 1.7;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.tl-tools span {
+  margin-right: 0.9em;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.76);
+}
+
+/* 教育信息作为时间线收束，视觉上弱于经历与能力。 */
+.tl-entry-education .tl-period,
+.tl-entry-education .tl-role {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.tl-entry-education .tl-place {
+  font-size: clamp(16px, 2vw, 22px);
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
 }
 
 /* 自媒体头像 logo */
@@ -890,14 +1108,14 @@ canvas {
   border-right: 1px solid var(--line);
 }
 
-/* 小横图：右侧错落（align-self 右对齐 + 内缩留白），不抢主体 */
+/* 竖版人物封面：右侧错落，与深色编辑式画面保持克制的色调关系。 */
 .wk-card-cover {
   position: relative;
   flex: none;
   align-self: flex-end;
-  width: clamp(160px, 22vw, 240px);
+  width: clamp(170px, 20vw, 250px);
   margin-right: clamp(12px, 6%, 80px);
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 4 / 5;
   border-radius: 12px;
   overflow: hidden;
   border: 1px solid var(--line);
@@ -907,7 +1125,17 @@ canvas {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center top;
   display: block;
+  opacity: 0.74;
+  filter: saturate(0.72) brightness(0.8) contrast(0.92);
+}
+.wk-card-cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(145deg, rgba(26, 33, 34, 0.16), rgba(9, 13, 15, 0.42));
 }
 .wk-card-cover-ph {
   position: absolute;
@@ -1451,6 +1679,37 @@ canvas {
    移动端适配（≤640px）——置于文件末尾，确保覆盖前面同优先级的基础规则
    ================================================================== */
 @media (max-width: 640px) {
+  .about-section,
+  .connect {
+    width: min(100% - 40px, 560px);
+  }
+
+  .about-section {
+    padding: 96px 0;
+  }
+
+  .about-grid,
+  .about-pillars {
+    grid-template-columns: 1fr;
+  }
+
+  .about-grid {
+    gap: 28px;
+  }
+
+  .about-pillars {
+    gap: 28px;
+    margin-top: 56px;
+  }
+
+  .about-pillars p {
+    margin-top: 0.8em;
+  }
+
+  .connect {
+    padding: 100px 0 120px;
+  }
+
   /* 3) 时间轴文案可读性：每条履历文字落在一块圆角深色半透卡片（tl-body）上，
         与明亮杂乱的 3D 背景清晰分离；标题不在卡片内，单独加紧贴字缘的 1px 暗描边。 */
   .tl-body {

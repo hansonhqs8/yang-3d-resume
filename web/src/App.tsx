@@ -24,21 +24,25 @@ type Lang = 'en' | 'zh'
 
 const COPY = {
   en: {
-    title: 'About Sen',
+    label: 'BUSINESS · SOLUTION · AI',
+    title: 'Yang Yang',
+    statement: 'Turn complexity into action.',
     paragraphs: [
-      "I'm Sen — a creative technologist living where code meets art. I spend my days around coding, creativity, playful interaction & design, and CG work. I love studying and combining skills across different fields — to create, and to explore more possibilities.",
+      "I turn business needs into clear paths for teams to align, decide, and deliver. I use AI, data, and practical systems to make execution more focused and repeatable.",
     ],
   },
   zh: {
-    title: 'About Sen',
+    label: 'BUSINESS · SOLUTION · AI',
+    title: '杨垟',
+    statement: '把复杂需求，变成可以真正落地的解决方案。',
     paragraphs: [
-      '我是 Sen——一个游走在代码与艺术之间的创意技术人。我常年和 Coding、创意、有趣的交互 & 设计、CG 创作等打交道，喜欢研究并组合不同领域的技能，来创造并探索更多可能性。',
+      '我专注于业务理解、解决方案设计与 AI 驱动的效率提升。面对复杂需求，我会先辨识目标、约束与关键协作关系，再将问题拆解为清晰的路径、优先级与可验证的行动，让业务、技术与执行在同一套节奏中向前推进。我相信可落地的方案，既要回应当下问题，也要为后续迭代留下空间。',
     ],
   },
 }
 
 function Hero({ lang, cueOpacity }: { lang: Lang; cueOpacity: MotionValue<number> }) {
-  const { title, paragraphs } = COPY[lang]
+  const { label, title, statement, paragraphs } = COPY[lang]
   const aboutRef = useRef(null)
   // 触发起点提前：about 顶部位于视口 60% 处即开始（offset[0] 进度 0），到达顶部为进度 1
   const { scrollYProgress } = useScroll({
@@ -63,14 +67,17 @@ function Hero({ lang, cueOpacity }: { lang: Lang; cueOpacity: MotionValue<number
       >
         {/* 入场动画放内层，避免其 fill 锁住 opacity 覆盖外层滚动 opacity */}
         <div className="about-intro">
+          <p className="hero-label">{label}</p>
           <motion.h1 className="about-title" style={{ y: titleY, letterSpacing: titleSpacing }}>
             {title}
           </motion.h1>
+          <p className="hero-statement">{statement}</p>
           {paragraphs.map((p, i) => (
             <motion.p key={i} className="about-body" style={{ y: bodyY }}>
               {p}
             </motion.p>
           ))}
+          {lang === 'zh' && <p className="hero-translation">Turn complexity into action.</p>}
         </div>
       </motion.div>
       <motion.div className="scroll-cue" style={{ opacity: cueOpacity }} aria-hidden="true">
@@ -79,6 +86,50 @@ function Hero({ lang, cueOpacity }: { lang: Lang; cueOpacity: MotionValue<number
           <span className="scroll-cue-dot" />
         </span>
       </motion.div>
+    </section>
+  )
+}
+
+function AboutSection() {
+  const pillars = [
+    ['UNDERSTAND', '理解真实目标、业务边界与各方需要解决的问题。'],
+    ['STRUCTURE', '把模糊信息梳理成清晰的路径、优先级与协作方式。'],
+    ['EXECUTE', '以可推进、可验证的行动，让方案真正进入执行。'],
+  ]
+
+  return (
+    <section className="about-section" aria-labelledby="about-heading">
+      <div className="about-grid">
+        <div>
+          <p className="section-kicker">ABOUT</p>
+          <h2 id="about-heading">I connect ideas with execution.</h2>
+        </div>
+        <p className="about-method">
+          从理解问题开始，把复杂需求转化为可协作的结构与可落地的步骤。在业务、技术和执行之间，我更关注目标是否清晰、路径是否可行，以及结果能否持续复用。
+        </p>
+      </div>
+      <ol className="about-pillars">
+        {pillars.map(([title, copy]) => (
+          <li key={title}>
+            <span>{title}</span>
+            <p>{copy}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )
+}
+
+function Connect() {
+  return (
+    <section className="connect" aria-labelledby="connect-heading">
+      <p className="section-kicker">LET'S CONNECT</p>
+      <h2 id="connect-heading">Good solutions begin with good questions.</h2>
+      <p className="connect-copy">好的解决方案，往往从一个好问题开始。</p>
+      <a className="connect-link" href="mailto:YvV1227@163.com">
+        Contact Me <span aria-hidden="true">↗</span>
+      </a>
+      <a className="connect-email" href="mailto:YvV1227@163.com">YvV1227@163.com</a>
     </section>
   )
 }
@@ -170,12 +221,12 @@ export default function App() {
         <span className="hero-mark bl">+</span>
         <span className="hero-mark br">+</span>
         <div className="hero-meta hm-tl">
-          <span className="hm-name">Sen Zheng 郑越升</span>
-          <span>Creative Technologist</span>
+          <span className="hm-name">Yang Yang 杨垟</span>
+          <span>Business · Solution · AI</span>
         </div>
         <div className="hero-meta hm-tr">Portfolio — 2026</div>
-        <div className="hero-meta hm-bl">Code · Art · Play</div>
-        <div className="hero-meta hm-right">Based in Shenzhen</div>
+        <div className="hero-meta hm-bl">Business · Solution · AI</div>
+        <div className="hero-meta hm-right">Execution in progress</div>
       </motion.div>
 
       {/* 全屏胶片噪点蒙层（multiply 混合） */}
@@ -184,8 +235,10 @@ export default function App() {
       {/* 可滚动内容 */}
       <main className="content">
         <Hero lang={lang} cueOpacity={cueOpacity} />
+        <AboutSection />
         <Resume lang={lang} />
         <Works lang={lang} innerRef={worksRef} />
+        <Connect />
       </main>
     </>
   )
